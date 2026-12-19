@@ -1,0 +1,6 @@
+{
+  "name": "Ledgerwatch",
+  "description": "AI auditor for Indian MSME payments data — detects silent gateway schema drift, previews BigQuery dry-run query costs, runs read-only anomaly SQL on duplicates, refunds, and payout gaps, and explains fixes in English and Hindi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

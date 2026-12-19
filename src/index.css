@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Core Foundation Palette — Single Saffron Accent */
+  --lw-ink: #0B1F2A;
+  --lw-ink-deep: #081720;
+  --lw-surface: #133B4B;
+  --lw-surface-hover: #174659;
+  --lw-surface-inset: #0E2B38;
+  --lw-saffron: #F2A900;
+  --lw-saffron-hover: #DDA000;
+  --lw-success: #1FA37A;
+  --lw-danger: #E5484D;
+  --lw-text: #F4F8F9;
+  --lw-muted: #9CC0C6;
+  --lw-border: rgba(156, 192, 198, 0.18);
+  --lw-border-strong: rgba(156, 192, 198, 0.32);
+
+  /* 8px Spacing Grid & Consistent Radii */
+  --lw-space-1: 8px;
+  --lw-space-2: 16px;
+  --lw-space-3: 24px;
+  --lw-space-4: 32px;
+  --lw-space-5: 40px;
+  --lw-space-6: 48px;
+  --lw-radius-card: 12px;
+  --lw-radius-control: 8px;
+
+  /* Motion Curves */
+  --lw-ease-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
+  --lw-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--lw-ink);
+    color: var(--lw-text);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--lw-ink);
+    color: var(--lw-text);
+    line-height: 1.6;
+    letter-spacing: 0.005em;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[lang="hi"] body {
+    line-height: 1.68;
+  }
+
+  h1,
+  h2,
+  .lw-heading-serif {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  /* High-contrast WCAG AA visible saffron focus rings */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--lw-saffron);
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Design System Surface Primitives */
+.lw-card {
+  background-color: var(--lw-surface);
+  border: 1px solid var(--lw-border);
+  border-radius: var(--lw-radius-card);
+}
+
+.lw-card-inset {
+  background-color: var(--lw-surface-inset);
+  border: 1px solid var(--lw-border);
+  border-radius: var(--lw-radius-control);
+}
+
+/* Compositor-only animations (strictly transform & opacity) */
+@keyframes lwSpringEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lwStepSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lwLangCrossfade {
+  from {
+    opacity: 0.72;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lwGentlePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes lwCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lwProgressSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes lwScanShimmer {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0.35;
+  }
+}
+
+@keyframes lwSkeletonPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.lw-enter {
+  animation: lwSpringEnter 280ms var(--lw-ease-spring) both;
+}
+
+.lw-step-enter {
+  animation: lwStepSlideIn 260ms var(--lw-ease-spring) both;
+}
+
+.lw-lang-fade {
+  animation: lwLangCrossfade 180ms var(--lw-ease-out) both;
+}
+
+.lw-active-pulse {
+  animation: lwGentlePulse 1.8s ease-in-out infinite;
+}
+
+.lw-check-pop {
+  animation: lwCheckPop 240ms var(--lw-ease-spring) both;
+}
+
+.lw-progress-bar {
+  animation: lwProgressSlide 1.4s ease-in-out infinite;
+}
+
+.lw-scan-shimmer {
+  animation: lwScanShimmer 1.15s var(--lw-ease-out) infinite;
+}
+
+.lw-skeleton {
+  animation: lwSkeletonPulse 1.5s ease-in-out infinite;
+}
+
+/* Tactile hover lift & press feedback (transform + opacity/border only) */
+.lw-btn {
+  transition:
+    transform 140ms var(--lw-ease-spring),
+    opacity 140ms ease-out,
+    background-color 140ms ease-out,
+    border-color 140ms ease-out,
+    color 140ms ease-out;
+}
+
+.lw-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.lw-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.lw-card-lift {
+  transition:
+    transform 180ms var(--lw-ease-spring),
+    border-color 180ms ease-out,
+    background-color 180ms ease-out;
+}
+
+.lw-card-lift:hover {
+  transform: translateY(-2px);
+  border-color: var(--lw-border-strong);
+}
+
+/* Subtle architectural grid for hero ink surface */
+.lw-hero-grid {
+  background-image:
+    radial-gradient(circle at 84% 16%, rgba(242, 169, 0, 0.1), transparent 45%),
+    linear-gradient(to right, rgba(156, 192, 198, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(156, 192, 198, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Custom scrollbars for dark ink tables and drawers */
+.lw-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.lw-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lw-scroll::-webkit-scrollbar-thumb {
+  background: rgba(156, 192, 198, 0.28);
+  border-radius: 3px;
+}
+
+.lw-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 192, 198, 0.48);
+}
+
+/* Pause background animations when browser tab is hidden */
+html[data-tab-hidden="true"] .lw-active-pulse,
+html[data-tab-hidden="true"] .lw-progress-bar,
+html[data-tab-hidden="true"] .lw-scan-shimmer,
+html[data-tab-hidden="true"] .lw-skeleton {
+  animation-play-state: paused;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .lw-enter,
+  .lw-step-enter,
+  .lw-lang-fade,
+  .lw-active-pulse,
+  .lw-check-pop,
+  .lw-progress-bar,
+  .lw-scan-shimmer,
+  .lw-skeleton {
+    animation: none !important;
+  }
+
+  .lw-btn,
+  .lw-card-lift {
+    transition: none !important;
+  }
+
+  .lw-btn:hover:not(:disabled),
+  .lw-btn:active:not(:disabled),
+  .lw-card-lift:hover {
+    transform: none !important;
+  }
+}
